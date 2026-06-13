@@ -1,0 +1,60 @@
+model:
+  # Object detection model configuration
+  detector:
+    # Path relative to models/ directory
+    engine_path: "models/yolov8n.engine"
+    onnx_path: "models/yolov8n.onnx"
+
+    # Model input settings
+    input_size: [640, 640]
+    input_name: "images"
+    output_names: ["output0"]
+
+    # Inference settings
+    conf_threshold: 0.5
+    nms_threshold: 0.4
+    max_detections: 100
+
+    # Classes to detect (COCO subset for humanoid robot)
+    classes:
+      - person
+      - cup
+      - bottle
+      - chair
+      - potted plant
+      - tv
+      - laptop
+      - mouse
+      - keyboard
+      - book
+
+  # TensorRT optimization settings
+  tensorrt:
+    precision: "FP16"  # FP32, FP16, INT8
+    workspace_size_mb: 1024
+    max_batch_size: 1
+    dla_core: 0
+
+    # INT8 calibration (required if precision is INT8)
+    int8:
+      calibration_dataset: "data/calibration/"
+      calibration_images: 1000
+      cache_file: "models/calibration.cache"
+
+  # Model warmup settings
+  warmup:
+    iterations: 10
+    batch_size: 1
+
+  # Class names mapping
+  class_names:
+    0: "person"
+    41: "cup"
+    44: "bottle"
+    56: "chair"
+    58: "potted plant"
+    59: "tv"
+    63: "laptop"
+    64: "mouse"
+    65: "keyboard"
+    74: "book"

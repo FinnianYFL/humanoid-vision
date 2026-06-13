@@ -1,0 +1,38 @@
+﻿version: '3.8'
+services:
+  vision_control:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        - ROS_DISTRO=humble
+        - BASE_IMAGE=nvcr.io/nvidia/l4t-jetpack:r36.2.0
+    image: humanoid-vision:latest
+    container_name: humanoid_vision
+    runtime: nvidia
+    environment:
+      - ROS_DOMAIN_ID=42
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=all
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ./src:/workspace/src
+      - ./config:/workspace/config
+      - ./models:/workspace/models
+      - ./logs:/workspace/logs
+    network_mode: host
+    privileged: true
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import rclpy; rclpy.ok()"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    command: bash -c "source /opt/ros/humble/setup.bash && ros2 run vision_control vision_control_node"
+networks:
+  default:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16

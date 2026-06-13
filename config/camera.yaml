@@ -1,0 +1,45 @@
+camera:
+  # Camera configuration for humanoid robot stereo vision
+  left_camera:
+    topic: "/camera/left/image_raw"
+    info_topic: "/camera/left/camera_info"
+    resolution:
+      width: 1280
+      height: 720
+    frame_id: "camera_left_optical_frame"
+    distortion_model: "plumb_bob"
+
+  right_camera:
+    topic: "/camera/right/image_raw"
+    info_topic: "/camera/right/camera_info"
+    resolution:
+      width: 1280
+      height: 720
+    frame_id: "camera_right_optical_frame"
+    distortion_model: "plumb_bob"
+
+  # Camera intrinsic parameters (example values for 1280x720)
+  intrinsics:
+    fx: 922.061
+    fy: 922.061
+    cx: 640.0
+    cy: 360.0
+    k1: -0.274
+    k2: 0.096
+    p1: 0.0
+    p2: 0.0
+    k3: 0.0
+
+  # Stereo baseline (mm)
+  baseline: 60.0
+
+  # Depth processing parameters
+  depth:
+    min_distance: 0.3
+    max_distance: 10.0
+    unit: "m"
+
+  # Synchronization settings
+  sync:
+    queue_size: 10
+    slop_seconds: 0.1

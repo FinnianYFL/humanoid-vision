@@ -1,0 +1,48 @@
+ros:
+  node:
+    name: "vision_control_node"
+    namespace: "humanoid"
+    use_intra_process_comms: true
+  publishers:
+    detections_3d:
+      topic: "/humanoid/vision/detections_3d"
+      qos_depth: 10
+    bboxes_3d:
+      topic: "/humanoid/vision/bboxes_3d"
+      qos_depth: 10
+    pointcloud:
+      topic: "/humanoid/vision/filtered_pc"
+      qos_depth: 5
+    depth_filtered:
+      topic: "/humanoid/vision/depth_filtered"
+      qos_depth: 10
+    performance:
+      topic: "/humanoid/vision/performance"
+      qos_depth: 1
+  subscribers:
+    left_image:
+      topic: "/camera/left/image_rect"
+      qos_depth: 10
+    right_image:
+      topic: "/camera/right/image_rect"
+      qos_depth: 10
+    left_camera_info:
+      topic: "/camera/left/camera_info"
+      qos_depth: 10
+    right_camera_info:
+      topic: "/camera/right/camera_info"
+      qos_depth: 10
+  qos:
+    reliability: "RELIABLE"
+    durability: "VOLATILE"
+    history: "KEEP_LAST"
+  frames:
+    base_link: "torso_base_link"
+    camera_link: "camera_link"
+    left_optical: "camera_left_optical_frame"
+    right_optical: "camera_right_optical_frame"
+    world: "odom"
+  performance:
+    publish_rate_hz: 30
+    max_processing_time_ms: 50
+    enable_perf_metrics: true
